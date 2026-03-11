@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="share-container">
+    <view class="share-header">
+      <view class="share-icon">🎉</view>
+      <view class="share-title">分享成功</view>
+      <view class="share-desc">你的新春贺卡已分享</view>
+    </view>
+
+    <view class="share-stats">
+      <view class="stat">
+        <view class="stat-num">{{views}}</view>
+        <view class="stat-label">查看</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{likes}}</view>
+        <view class="stat-label">赞</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{comments}}</view>
+        <view class="stat-label">评论</view>
+      </view>
+    </view>
+
+    <button class="btn-primary" bindtap="backHome">返回首页</button>
+  </view>
+</view>

@@ -1,0 +1,129 @@
+<view class="page">
+  <!-- 进度指示器 -->
+  <view class="progress-bar">
+    <view class="progress-item {{step >= 1 ? 'active' : ''}}">
+      <view class="progress-num">1</view>
+      <view class="progress-label">选择模板</view>
+    </view>
+    <view class="progress-line {{step >= 2 ? 'active' : ''}}"></view>
+    <view class="progress-item {{step >= 2 ? 'active' : ''}}">
+      <view class="progress-num">2</view>
+      <view class="progress-label">上传图片</view>
+    </view>
+    <view class="progress-line {{step >= 3 ? 'active' : ''}}"></view>
+    <view class="progress-item {{step >= 3 ? 'active' : ''}}">
+      <view class="progress-num">3</view>
+      <view class="progress-label">添加文字</view>
+    </view>
+  </view>
+
+  <!-- 第一步：选择模板 -->
+  <view class="step" wx:if="{{step === 1}}">
+    <view class="step-title">选择贺卡模板</view>
+    <view class="template-grid">
+      <view class="template-option" 
+            wx:for="{{templates}}" 
+            wx:key="id"
+            bindtap="selectTemplate"
+            data-id="{{item.id}}">
+        <image src="{{item.thumbnail}}" mode="aspectFill" class="template-thumb"></image>
+        <view class="template-check {{selectedTemplate === item.id ? 'checked' : ''}}">
+          <view class="check-mark">✓</view>
+        </view>
+        <view class="template-label">{{item.name}}</view>
+      </view>
+    </view>
+    <button class="btn-primary btn-large" bindtap="nextStep">下一步</button>
+  </view>
+
+  <!-- 第二步：上传图片 -->
+  <view class="step" wx:if="{{step === 2}}">
+    <view class="step-title">上传你的照片</view>
+    <view class="upload-area" bindtap="chooseImage">
+      <view wx:if="{{!uploadedImage}}" class="upload-placeholder">
+        <view class="upload-icon">📸</view>
+        <view class="upload-text">点击上传照片</view>
+        <view class="upload-hint">支持JPG、PNG格式</view>
+      </view>
+      <image wx:if="{{uploadedImage}}" src="{{uploadedImage}}" mode="aspectFill" class="uploaded-img"></image>
+    </view>
+    
+    <view class="image-tips">
+      <view class="tip-title">💡 上传建议：</view>
+      <view class="tip-item">• 正方形或长方形照片效果最佳</view>
+      <view class="tip-item">• 人物居中，清晰无模糊</view>
+      <view class="tip-item">• 文件大小不超过5MB</view>
+    </view>
+
+    <view class="step-buttons">
+      <button class="btn-outline" bindtap="prevStep">上一步</button>
+      <button class="btn-primary" bindtap="nextStep" disabled="{{!uploadedImage}}">下一步</button>
+    </view>
+  </view>
+
+  <!-- 第三步：添加文字 -->
+  <view class="step" wx:if="{{step === 3}}">
+    <view class="step-title">个性化祝福语</view>
+    
+    <view class="form-group">
+      <label class="form-label">接收人名字</label>
+      <input class="form-input" 
+             type="text" 
+             placeholder="输入收卡人的名字"
+             value="{{recipientName}}"
+             bindinput="onInputChange"
+             data-field="recipientName"
+             maxlength="20"/>
+    </view>
+
+    <view class="form-group">
+      <label class="form-label">祝福语</label>
+      <textarea class="form-textarea" 
+                 placeholder="输入你的新春祝福..."
+                 value="{{blessing}}"
+                 bindinput="onInputChange"
+                 data-field="blessing"
+                 maxlength="100"/>
+      <view class="char-count">{{blessing.length}}/100</view>
+    </view>
+
+    <view class="form-group">
+      <label class="form-label">选择主题颜色</label>
+      <view class="color-picker">
+        <view wx:for="{{colors}}" 
+              wx:key="id"
+              class="color-item {{selectedColor === item.id ? 'selected' : ''}}"
+              bindtap="selectColor"
+              data-id="{{item.id}}"
+              style="background-color: {{item.value}}">
+          <view wx:if="{{selectedColor === item.id}}" class="color-check">✓</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="preview-tip">
+      <view class="preview-card" style="background-color: {{selectedColorValue}}; color: {{selectedColorTextColor}};">
+        <view class="preview-text">新年快乐！</view>
+        <view class="preview-text">{{recipientName}}，{{blessing}}</view>
+      </view>
+    </view>
+
+    <view class="step-buttons">
+      <button class="btn-outline" bindtap="prevStep">上一步</button>
+      <button class="btn-primary" bindtap="generateCard" loading="{{generating}}">
+        {{generating ? '生成中...' : '生成贺卡'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 成功提示 -->
+  <view class="success-modal" wx:if="{{showSuccess}}" bindtap="closeSuccess">
+    <view class="success-content" catchtap>
+      <view class="success-icon">✓</view>
+      <view class="success-title">贺卡已生成！</view>
+      <view class="success-desc">正在为您保存...</view>
+      <button class="btn-primary btn-full" bindtap="viewCard">查看贺卡</button>
+      <button class="btn-secondary btn-full" bindtap="shareCard">分享给朋友</button>
+    </view>
+  </view>
+</view>

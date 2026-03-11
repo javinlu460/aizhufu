@@ -1,0 +1,72 @@
+{
+  "description": "马年新春贺卡生成小程序",
+  "projectname": "aizhufu",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "preloadBackgroundData": false,
+    "minified": true,
+    "newFeature": true,
+    "coverView": true,
+    "nodeModules": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "scopeDataCheck": false,
+    "uglifyFileName": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
+    "uploadWithSourceMap": true,
+    "compileHotDevice": false,
+    "useMultiFrameRuntime": true,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "presets": [],
+      "plugins": []
+    },
+    "enableEngineNative": false,
+    "enableNativeImg": false,
+    "inlineLimit": 5242880,
+    "minifyLastBundle": false,
+    "showES6CompileModule": false,
+    "minifyWXSS": true,
+    "showWxmlpanelInspector": false,
+    "packNpmManually": false,
+    "packNpmSearchFileType": "*.js",
+    "packNpmRelationList": [],
+    "uglify": true,
+    "trustedDomains": []
+  },
+  "compileType": "miniprogram",
+  "libVersion": "2.30.3",
+  "appid": "your_appid_here",
+  "projectRoot": "d:\\codeBuddyProjects\\aizhufu",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "condition": {
+    "plugin": {
+      "list": []
+    },
+    "game": {
+      "list": []
+    },
+    "gamePlugin": {
+      "list": []
+    },
+    "miniprogram": {
+      "list": [
+        {
+          "id": -1,
+          "name": "pages/index/index",
+          "pathName": "pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        }
+      ]
+    }
+  }
+}

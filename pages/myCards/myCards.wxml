@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="header">
+    <view class="header-title">💾 我的贺卡</view>
+    <view class="header-subtitle">{{cards.length}} 张贺卡</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{cards.length === 0}}">
+    <view class="empty-icon">📭</view>
+    <view class="empty-title">还没有生成贺卡哦</view>
+    <view class="empty-desc">快去创建你的第一张新春贺卡吧</view>
+    <button class="btn-primary btn-large" bindtap="goCreate">立即创建</button>
+  </view>
+
+  <!-- 贺卡列表 -->
+  <view class="cards-list" wx:if="{{cards.length > 0}}">
+    <view class="card-item" wx:for="{{cards}}" wx:key="id" bindtap="viewCard" data-id="{{item.id}}">
+      <image class="card-image" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="card-overlay">
+        <view class="card-details">
+          <view class="card-recipient">给 {{item.recipientName}}</view>
+          <view class="card-date">{{item.date}}</view>
+        </view>
+        <view class="card-actions">
+          <view class="action-btn" catchtap="shareCard" data-id="{{item.id}}">分享</view>
+          <view class="action-btn delete" catchtap="deleteCard" data-id="{{item.id}}">删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-section" wx:if="{{cards.length > 0}}">
+    <view class="stat-card">
+      <view class="stat-number">{{cards.length}}</view>
+      <view class="stat-label">贺卡总数</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{totalShares}}</view>
+      <view class="stat-label">分享次数</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{totalLikes}}</view>
+      <view class="stat-label">获赞总数</view>
+    </view>
+  </view>
+</view>

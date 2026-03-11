@@ -1,0 +1,125 @@
+<view class="page">
+  <view class="games-header">
+    <view class="header-title">🎮 马年游戏中心</view>
+    <view class="header-subtitle">赢取新春好运</view>
+  </view>
+
+  <!-- 游戏列表 -->
+  <view class="games-list">
+    <!-- 游戏1: 运势签 -->
+    <view class="game-card" bindtap="navigateTo" data-page="luckyDraw">
+      <view class="game-banner" style="background: linear-gradient(135deg, #ff2d2d, #ff6b6b);">
+        <view class="game-emoji">🎋</view>
+      </view>
+      <view class="game-info">
+        <view class="game-title">运势签</view>
+        <view class="game-desc">抽签占卜新春运势</view>
+        <view class="game-stats">
+          <view class="stat">🎯 今日参与: 2.3K</view>
+        </view>
+      </view>
+      <view class="game-arrow">→</view>
+    </view>
+
+    <!-- 游戏2: 马年连连看 -->
+    <view class="game-card" bindtap="playGame" data-game="matchGame">
+      <view class="game-banner" style="background: linear-gradient(135deg, #ffd700, #ffed4e);">
+        <view class="game-emoji">🎯</view>
+      </view>
+      <view class="game-info">
+        <view class="game-title">马年连连看</view>
+        <view class="game-desc">消除马年元素赢好礼</view>
+        <view class="game-stats">
+          <view class="stat">🏆 日排名: TOP 50</view>
+        </view>
+      </view>
+      <view class="game-arrow">→</view>
+    </view>
+
+    <!-- 游戏3: 跳动的马 -->
+    <view class="game-card" bindtap="playGame" data-game="jumpGame">
+      <view class="game-banner" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+        <view class="game-emoji">🐴</view>
+      </view>
+      <view class="game-info">
+        <view class="game-title">跳动的马</view>
+        <view class="game-desc">点击屏幕躲避障碍</view>
+        <view class="game-stats">
+          <view class="stat">💪 个人最高: 8888分</view>
+        </view>
+      </view>
+      <view class="game-arrow">→</view>
+    </view>
+
+    <!-- 游戏4: 新年接红包 -->
+    <view class="game-card" bindtap="playGame" data-game="catchGame">
+      <view class="game-banner" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+        <view class="game-emoji">🧧</view>
+      </view>
+      <view class="game-info">
+        <view class="game-title">新年接红包</view>
+        <view class="game-desc">接住红包赢取奖励</view>
+        <view class="game-stats">
+          <view class="stat">🎁 累计红包: ¥999</view>
+        </view>
+      </view>
+      <view class="game-arrow">→</view>
+    </view>
+
+    <!-- 游戏5: 新春对对碰 -->
+    <view class="game-card" bindtap="playGame" data-game="matchCards">
+      <view class="game-banner" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);">
+        <view class="game-emoji">🃏</view>
+      </view>
+      <view class="game-info">
+        <view class="game-title">新春对对碰</view>
+        <view class="game-desc">配对卡片获得奖励</view>
+        <view class="game-stats">
+          <view class="stat">🌟 连胜记录: 12局</view>
+        </view>
+      </view>
+      <view class="game-arrow">→</view>
+    </view>
+
+    <!-- 游戏6: 转转转转盘 -->
+    <view class="game-card" bindtap="playGame" data-game="wheelGame">
+      <view class="game-banner" style="background: linear-gradient(135deg, #3498db, #2980b9);">
+        <view class="game-emoji">🎡</view>
+      </view>
+      <view class="game-info">
+        <view class="game-title">幸运转盘</view>
+        <view class="game-desc">每日旋转转盘抽奖</view>
+        <view class="game-stats">
+          <view class="stat">🎯 今日抽奖: 2次</view>
+        </view>
+      </view>
+      <view class="game-arrow">→</view>
+    </view>
+  </view>
+
+  <!-- 排行榜预览 -->
+  <view class="leaderboard-section">
+    <view class="section-header flex-between">
+      <view class="section-title">🏆 今日排行榜 TOP 5</view>
+      <view class="see-more">查看全部 →</view>
+    </view>
+    <view class="leaderboard">
+      <view class="leaderboard-item" wx:for="{{leaderboard}}" wx:key="rank">
+        <view class="rank" style="color: {{item.rankColor}}">{{item.rank}}</view>
+        <view class="rank-info">
+          <view class="rank-name">{{item.name}}</view>
+          <view class="rank-score">{{item.score}}分</view>
+        </view>
+        <view class="rank-medal">{{item.medal}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tips-section">
+    <view class="tip-item">
+      <view class="tip-icon">💡</view>
+      <view class="tip-text">每天参与游戏可以赚取金币，用金币换取新春好礼！</view>
+    </view>
+  </view>
+</view>

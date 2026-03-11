@@ -1,0 +1,67 @@
+<view class="page">
+  <!-- 顶部banner -->
+  <view class="banner">
+    <view class="banner-content">
+      <view class="banner-title">🐴 马年新春贺卡</view>
+      <view class="banner-subtitle">创意拜年 · 动态祝福 · 趣味游戏</view>
+    </view>
+    <view class="banner-decoration">🎆</view>
+  </view>
+
+  <!-- 功能快捷入口 -->
+  <view class="features-section">
+    <view class="section-title">快速开始</view>
+    
+    <!-- 主功能卡片 -->
+    <view class="feature-card" bindtap="navigateTo" data-page="cardEditor">
+      <view class="card-icon">🎨</view>
+      <view class="card-title">生成动态贺卡</view>
+      <view class="card-desc">上传照片，一键生成马年拜年图</view>
+      <view class="card-arrow">→</view>
+    </view>
+
+    <view class="feature-card" bindtap="navigateTo" data-page="gameCenter">
+      <view class="card-icon">🎮</view>
+      <view class="card-title">马年运势游戏</view>
+      <view class="card-desc">抽签、运势、互动小游戏</view>
+      <view class="card-arrow">→</view>
+    </view>
+
+    <view class="feature-card" bindtap="navigateTo" data-page="myCards">
+      <view class="card-icon">💾</view>
+      <view class="card-title">我的贺卡</view>
+      <view class="card-desc">查看和分享已生成的贺卡</view>
+      <view class="card-arrow">→</view>
+    </view>
+  </view>
+
+  <!-- 热门贺卡展示 -->
+  <view class="hot-section">
+    <view class="section-title">热门贺卡模板</view>
+    <scroll-view class="template-scroll" scroll-x>
+      <view class="template-item" wx:for="{{templates}}" wx:key="id">
+        <image class="template-img" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="template-name">{{item.name}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 用户评价 -->
+  <view class="reviews-section">
+    <view class="section-title">用户评价</view>
+    <view class="review-card" wx:for="{{reviews}}" wx:key="id">
+      <view class="review-header flex-between">
+        <view class="review-user">{{item.user}}</view>
+        <view class="review-rating">{{item.rating}}⭐</view>
+      </view>
+      <view class="review-content">{{item.content}}</view>
+    </view>
+  </view>
+
+  <!-- 底部CTA -->
+  <view class="footer-cta">
+    <button class="btn-primary btn-large" bindtap="navigateTo" data-page="cardEditor">
+      立即开始创作
+    </button>
+  </view>
+</view>

@@ -1,0 +1,434 @@
+.page {
+  background-color: #fef5f1;
+  min-height: 100vh;
+  padding: 20rpx;
+}
+
+/* 进度条 */
+.progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+  background: white;
+  padding: 30rpx 20rpx;
+  border-radius: 12rpx;
+}
+
+.progress-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.progress-num {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #e8e8e8;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.progress-item.active .progress-num {
+  background: #ff2d2d;
+  color: white;
+}
+
+.progress-label {
+  font-size: 20rpx;
+  color: #999;
+  transition: color 0.3s ease;
+}
+
+.progress-item.active .progress-label {
+  color: #ff2d2d;
+  font-weight: bold;
+}
+
+.progress-line {
+  flex: 1;
+  height: 2rpx;
+  background: #e8e8e8;
+  margin: 0 10rpx 20rpx;
+  transition: background 0.3s ease;
+}
+
+.progress-line.active {
+  background: #ff2d2d;
+}
+
+/* 步骤 */
+.step {
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+/* 模板选择 */
+.template-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.template-option {
+  position: relative;
+  border-radius: 12rpx;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.template-option:active {
+  transform: scale(0.95);
+}
+
+.template-thumb {
+  width: 100%;
+  height: 200rpx;
+  display: block;
+}
+
+.template-check {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.template-option .template-check.checked {
+  opacity: 1;
+}
+
+.check-mark {
+  font-size: 60rpx;
+  color: #ffd700;
+}
+
+.template-label {
+  font-size: 24rpx;
+  color: #333;
+  padding: 10rpx;
+  text-align: center;
+  background: white;
+}
+
+/* 上传区域 */
+.upload-area {
+  background: white;
+  border: 3rpx dashed #ff2d2d;
+  border-radius: 12rpx;
+  padding: 40rpx 20rpx;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 30rpx;
+  position: relative;
+  min-height: 300rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-area:active {
+  background: #fef5f1;
+  border-color: #ff6b6b;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.upload-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.upload-text {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.upload-hint {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.uploaded-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+/* 图片提示 */
+.image-tips {
+  background: #fff3cd;
+  border-left: 4rpx solid #ffc107;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 30rpx;
+}
+
+.tip-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.tip-item {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+  line-height: 1.5;
+}
+
+/* 表单 */
+.form-group {
+  background: white;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 12rpx 16rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #333;
+  background: #fafafa;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: #ff2d2d;
+  background: white;
+}
+
+.form-textarea {
+  min-height: 120rpx;
+  resize: vertical;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+/* 颜色选择器 */
+.color-picker {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.color-item {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  border: 3rpx solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.color-item.selected {
+  border-color: #333;
+  transform: scale(1.15);
+}
+
+.color-check {
+  font-size: 28rpx;
+  color: white;
+  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 预览 */
+.preview-tip {
+  background: white;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  margin-bottom: 30rpx;
+}
+
+.preview-card {
+  padding: 40rpx 20rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  min-height: 150rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.preview-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin: 10rpx 0;
+  word-break: break-all;
+}
+
+/* 步骤按钮 */
+.step-buttons {
+  display: flex;
+  gap: 15rpx;
+  margin-bottom: 30rpx;
+}
+
+.btn-outline,
+.btn-primary {
+  flex: 1;
+  height: 56rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background: #ff2d2d;
+  color: white;
+}
+
+.btn-primary:active {
+  background: #e62626;
+}
+
+.btn-outline {
+  border: 2rpx solid #ff2d2d;
+  color: #ff2d2d;
+  background: transparent;
+}
+
+.btn-outline:active {
+  background: #fff5f5;
+}
+
+.btn-large {
+  width: 100%;
+  height: 56rpx;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 15rpx;
+}
+
+/* 成功弹窗 */
+.success-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.success-content {
+  background: white;
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+  text-align: center;
+  max-width: 80%;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.success-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.success-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.success-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 30rpx;
+}
+
+.btn-secondary {
+  background: #ffd700;
+  color: #333;
+}
+
+.btn-secondary:active {
+  background: #ffb700;
+}

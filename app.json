@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/cardEditor/cardEditor",
+    "pages/gameCenter/gameCenter",
+    "pages/luckyDraw/luckyDraw",
+    "pages/preview/preview",
+    "pages/myCards/myCards",
+    "pages/share/share"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ff2d2d",
+    "navigationBarTitleText": "马年新春贺卡",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#fef5f1"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#ff2d2d",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/cardEditor/cardEditor",
+        "text": "生成贺卡",
+        "iconPath": "assets/icons/card.png",
+        "selectedIconPath": "assets/icons/card-active.png"
+      },
+      {
+        "pagePath": "pages/gameCenter/gameCenter",
+        "text": "游戏中心",
+        "iconPath": "assets/icons/game.png",
+        "selectedIconPath": "assets/icons/game-active.png"
+      },
+      {
+        "pagePath": "pages/myCards/myCards",
+        "text": "我的贺卡",
+        "iconPath": "assets/icons/my.png",
+        "selectedIconPath": "assets/icons/my-active.png"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "debug": false,
+  "sitemapLocation": "sitemap.json"
+}

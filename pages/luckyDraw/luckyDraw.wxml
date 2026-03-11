@@ -1,0 +1,92 @@
+<view class="page">
+  <view class="draw-header">
+    <view class="header-title">🎋 新春运势签</view>
+    <view class="header-subtitle">一日一签，占卜运势</view>
+  </view>
+
+  <view class="draw-container">
+    <!-- 签筒动画 -->
+    <view class="bamboo-tube {{isDrawing ? 'shaking' : ''}}">
+      <view class="tube-light"></view>
+      <view class="tube-body">
+        <view class="tube-text">求</view>
+      </view>
+      <view class="tube-bottom"></view>
+    </view>
+
+    <!-- 抽签按钮 -->
+    <button class="btn-draw" bindtap="drawLucky" disabled="{{isDrawing || drawnToday}}">
+      {{drawnToday ? '今日已抽签' : (isDrawing ? '抽签中...' : '点击抽签')}}
+    </button>
+
+    <!-- 每日限制提示 -->
+    <view class="draw-tip" wx:if="{{drawnToday}}">
+      ⏰ 明天再来抽签吧，每日一签哦！
+    </view>
+  </view>
+
+  <!-- 运势卡片展示 -->
+  <view class="result-container" wx:if="{{currentLucky}}">
+    <view class="result-card" style="background: {{currentLucky.bgColor}}; color: {{currentLucky.textColor}};">
+      <view class="result-title">{{currentLucky.grade}}</view>
+      <view class="result-emoji">{{currentLucky.emoji}}</view>
+      <view class="result-content">{{currentLucky.message}}</view>
+    </view>
+
+    <view class="advice-card">
+      <view class="advice-label">💡 新春建议：</view>
+      <view class="advice-text">{{currentLucky.advice}}</view>
+    </view>
+
+    <view class="lucky-items">
+      <view class="lucky-item">
+        <view class="lucky-icon">🎯</view>
+        <view class="lucky-info">
+          <view class="lucky-title">幸运方向</view>
+          <view class="lucky-value">{{currentLucky.direction}}</view>
+        </view>
+      </view>
+      <view class="lucky-item">
+        <view class="lucky-icon">🌟</view>
+        <view class="lucky-info">
+          <view class="lucky-title">幸运颜色</view>
+          <view class="lucky-value">{{currentLucky.color}}</view>
+        </view>
+      </view>
+      <view class="lucky-item">
+        <view class="lucky-icon">🔔</view>
+        <view class="lucky-info">
+          <view class="lucky-title">幸运数字</view>
+          <view class="lucky-value">{{currentLucky.number}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分享按钮 -->
+    <view class="action-buttons">
+      <button class="btn-share" bindtap="shareResult">分享运势</button>
+      <button class="btn-reset" bindtap="resetDraw">重新抽签</button>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="history-section" wx:if="{{history.length > 0}}">
+    <view class="history-title">📜 本月运势记录</view>
+    <scroll-view class="history-list" scroll-y>
+      <view class="history-item" wx:for="{{history}}" wx:key="date">
+        <view class="history-date">{{item.date}}</view>
+        <view class="history-grade" style="color: {{item.bgColor}};">{{item.grade}}</view>
+        <view class="history-arrow">→</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 签文解析 -->
+  <view class="explanation-section" wx:if="{{currentLucky}}">
+    <view class="explanation-title">📖 签文详解</view>
+    <view class="explanation-card">
+      <view class="explanation-poem">{{currentLucky.poem}}</view>
+      <view class="explanation-meaning">{{currentLucky.meaning}}</view>
+    </view>
+  </view>
+</view>
